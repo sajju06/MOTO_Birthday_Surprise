@@ -6,9 +6,9 @@
 
   // Full-screen cinematic food reveal for each mystery gift.
   const giftSurprises = [
-    { title: 'A BIRYANI TREAT FOR YOU', subtitle: 'Your first birthday surprise', image: 'https://github.com/sajju06/MOTO_Birthday_Surprise/blob/main/assets/biryani.jpg', alt: 'A full plate of chicken biryani', message: 'Tumhari favourite biryani — pehla surprise sirf tumhare liye! ♡' },
-    { title: 'A BURGER JUST FOR YOU', subtitle: 'Your second birthday surprise', image: 'https://github.com/sajju06/MOTO_Birthday_Surprise/blob/main/assets/burger.jpg', alt: 'A delicious juicy burger', message: 'Birthday girl ke liye ek yummy burger treat! ♡' },
-    { title: 'SPICY SNACKS TIME', subtitle: 'Your third birthday surprise', image: 'https://github.com/sajju06/MOTO_Birthday_Surprise/blob/main/assets/chips.jpg', alt: 'A bowl of crunchy spicy potato chips', message: 'Spicy Lays aur Black Kukurey — dono tumhare liye! 🌶️' }
+    { title: 'A BIRYANI TREAT FOR YOU', subtitle: 'Your first birthday surprise', image: 'assets/biryani.jpg', alt: 'A full plate of chicken biryani', message: 'Tumhari favourite biryani — pehla surprise sirf tumhare liye! ♡' },
+    { title: 'A BURGER JUST FOR YOU', subtitle: 'Your second birthday surprise', image: 'assets/burger.jpg', alt: 'A delicious juicy burger', message: 'Birthday girl ke liye ek yummy burger treat! ♡' },
+    { title: 'SPICY SNACKS TIME', subtitle: 'Your third birthday surprise', image: 'assets/chips.jpg', alt: 'A bowl of crunchy spicy potato chips', message: 'Spicy Lays aur Black Kukurey — dono tumhare liye! 🌶️' }
   ];
   let giftModal = document.getElementById('giftCinemaModal');
   if (!giftModal) {
