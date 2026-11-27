@@ -207,3 +207,192 @@ button:disabled{
     transition:none!important;
   }
 }
+
+
+/* Password / welcome screen — matching 2026 luxury glass design */
+#lockScreen{
+  isolation:isolate;
+  overflow:hidden;
+  padding:24px;
+  background:
+    radial-gradient(ellipse at 50% 16%,rgba(221,151,184,.19),transparent 38%),
+    radial-gradient(ellipse at 12% 85%,rgba(190,145,112,.13),transparent 35%),
+    linear-gradient(145deg,#0b0814 0%,#1b1025 48%,#100b1b 100%);
+}
+
+#lockScreen::before,
+#lockScreen::after{
+  content:"";
+  position:absolute;
+  z-index:-1;
+  pointer-events:none;
+  border-radius:50%;
+  filter:blur(2px);
+}
+#lockScreen::before{
+  width:min(72vw,650px);
+  aspect-ratio:1;
+  left:50%;
+  top:50%;
+  transform:translate(-50%,-54%);
+  border:1px solid rgba(246,223,176,.13);
+  box-shadow:0 0 0 22px rgba(246,223,176,.018),0 0 0 55px rgba(232,169,194,.018),0 0 100px rgba(232,169,194,.12);
+}
+#lockScreen::after{
+  width:9px;
+  height:9px;
+  top:17%;
+  left:18%;
+  background:#f6dfb0;
+  box-shadow:0 0 18px 5px rgba(246,223,176,.4),min(64vw,680px) 42vh 0 1px rgba(232,169,194,.85),min(64vw,680px) 42vh 18px 5px rgba(232,169,194,.28);
+  opacity:.8;
+}
+
+#lockScreen .lock-card{
+  position:relative;
+  isolation:isolate;
+  width:min(440px,100%);
+  padding:clamp(34px,6vw,52px) clamp(23px,6vw,42px) 34px;
+  overflow:hidden;
+  border:1px solid rgba(246,223,176,.27);
+  border-radius:28px;
+  background:linear-gradient(145deg,rgba(255,255,255,.115),rgba(255,255,255,.035) 48%,rgba(232,169,194,.055));
+  box-shadow:0 28px 90px rgba(0,0,0,.48),inset 0 1px 0 rgba(255,255,255,.16),0 0 55px rgba(232,169,194,.09);
+  backdrop-filter:blur(22px) saturate(125%);
+  -webkit-backdrop-filter:blur(22px) saturate(125%);
+  animation:lockCardArrive .9s cubic-bezier(.2,.75,.25,1) both;
+}
+#lockScreen .lock-card::before{
+  content:"";
+  position:absolute;
+  z-index:-1;
+  top:0;
+  left:12%;
+  right:12%;
+  height:1px;
+  background:linear-gradient(90deg,transparent,#fff0cf,rgba(232,169,194,.8),transparent);
+  box-shadow:0 0 22px rgba(246,223,176,.38);
+}
+#lockScreen .lock-card::after{
+  content:"";
+  position:absolute;
+  z-index:-1;
+  width:230px;
+  height:230px;
+  top:-155px;
+  right:-95px;
+  border-radius:50%;
+  background:rgba(232,169,194,.13);
+  filter:blur(35px);
+  pointer-events:none;
+}
+@keyframes lockCardArrive{
+  from{opacity:0;transform:translateY(18px) scale(.975)}
+  to{opacity:1;transform:translateY(0) scale(1)}
+}
+
+#lockScreen .lock-emblem{
+  display:grid;
+  place-items:center;
+  width:68px;
+  height:68px;
+  margin:0 auto 24px;
+  border:1px solid rgba(246,223,176,.5);
+  border-radius:22px;
+  color:#ffe8b9;
+  font-size:31px;
+  background:linear-gradient(145deg,rgba(246,223,176,.18),rgba(232,169,194,.1));
+  box-shadow:0 0 34px rgba(246,223,176,.14),inset 0 1px 0 rgba(255,255,255,.2);
+  transform:rotate(-5deg);
+}
+#lockScreen .eyebrow{
+  margin:0 0 15px;
+  color:#f3d9ac;
+  font-size:9px;
+  line-height:1.8;
+  letter-spacing:.27em;
+}
+#lockScreen .lock-card h1{
+  margin:0 0 12px;
+  color:#fff8f4;
+  font-size:clamp(48px,10vw,62px);
+  line-height:1.08;
+  letter-spacing:-.045em;
+  text-shadow:0 8px 28px rgba(0,0,0,.28);
+}
+#lockScreen .lock-card h1 span{
+  color:#efbfd1;
+  text-shadow:0 0 28px rgba(232,169,194,.24);
+}
+#lockScreen .lock-copy{
+  margin:0 auto;
+  max-width:290px;
+  color:rgba(247,232,241,.75);
+  font-size:13px;
+  line-height:1.8;
+}
+
+#lockScreen #passwordInput{
+  display:block;
+  width:100%;
+  min-height:56px;
+  margin:28px 0 13px;
+  padding:0 18px;
+  border:1px solid rgba(246,223,176,.28);
+  border-radius:15px;
+  outline:none;
+  color:#fff6f1;
+  background:linear-gradient(135deg,rgba(8,6,16,.55),rgba(255,255,255,.055));
+  box-shadow:inset 0 2px 10px rgba(0,0,0,.2),0 6px 20px rgba(0,0,0,.12);
+  font-family:inherit;
+  font-size:14px;
+  letter-spacing:.12em;
+  text-align:center;
+  transition:border-color .25s ease,box-shadow .25s ease,background .25s ease;
+}
+#lockScreen #passwordInput::placeholder{
+  color:rgba(238,216,229,.48);
+  font-size:11px;
+  letter-spacing:.07em;
+}
+#lockScreen #passwordInput:hover{
+  border-color:rgba(246,223,176,.48);
+}
+#lockScreen #passwordInput:focus{
+  border-color:#f0c7d5;
+  background:rgba(8,6,16,.72);
+  box-shadow:0 0 0 4px rgba(232,169,194,.1),0 0 28px rgba(232,169,194,.13),inset 0 2px 10px rgba(0,0,0,.2);
+}
+#lockScreen #unlockBtn{
+  width:100%;
+  min-height:54px;
+  margin:4px 0 0;
+  border-radius:15px;
+  font-size:11px;
+  letter-spacing:.13em;
+}
+#lockScreen #lockError{
+  min-height:18px;
+  margin:12px 0 0;
+  color:#ffb7c6;
+  font-size:11px;
+}
+#lockScreen .tiny-note{
+  margin:18px 0 0;
+  color:rgba(238,216,229,.55);
+  font-size:9px;
+  line-height:1.8;
+  letter-spacing:.13em;
+}
+
+@media(max-width:480px){
+  #lockScreen{padding:18px}
+  #lockScreen .lock-card{border-radius:23px;padding:34px 23px 28px}
+  #lockScreen .lock-emblem{width:60px;height:60px;margin-bottom:20px}
+  #lockScreen .lock-card h1{font-size:52px}
+  #lockScreen #passwordInput{min-height:54px;margin-top:24px}
+  #lockScreen #unlockBtn{min-height:52px}
+}
+@media(prefers-reduced-motion:reduce){
+  #lockScreen .lock-card{animation:none}
+}
