@@ -1,0 +1,209 @@
+/* MOTO Birthday — 2026 premium button system
+   Additive layer only: keeps existing HTML, JavaScript and button behaviours intact. */
+
+:root{
+  --moto-btn-gold:#f6dfb0;
+  --moto-btn-rose:#e8a9c2;
+  --moto-btn-ink:#241321;
+  --moto-btn-glow:rgba(232,169,194,.28);
+}
+
+/* Shared navigation / action buttons */
+button.btn,
+button.party-start-btn,
+button#unlockBtn{
+  position:relative;
+  isolation:isolate;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:10px;
+  max-width:100%;
+  min-height:50px;
+  padding:14px 25px;
+  border-radius:999px;
+  font-family:inherit;
+  font-size:11px;
+  font-weight:800;
+  line-height:1.35;
+  letter-spacing:.105em;
+  text-align:center;
+  text-transform:uppercase;
+  white-space:normal;
+  overflow:hidden;
+  -webkit-tap-highlight-color:transparent;
+  transition:transform .28s ease, box-shadow .28s ease, border-color .28s ease, background .28s ease, color .28s ease;
+}
+
+button.btn-primary,
+button#unlockBtn{
+  color:var(--moto-btn-ink);
+  border:1px solid rgba(255,241,211,.9);
+  background:linear-gradient(115deg,#fff0cf 0%,#efc7cf 43%,#d98eae 100%);
+  box-shadow:0 9px 24px rgba(213,142,174,.22), inset 0 1px 0 rgba(255,255,255,.85), inset 0 -2px 0 rgba(112,57,83,.12);
+}
+
+button.btn-primary::before,
+button#unlockBtn::before,
+button.party-start-btn::before{
+  content:"";
+  position:absolute;
+  z-index:-1;
+  inset:1px;
+  border-radius:inherit;
+  background:linear-gradient(105deg,transparent 20%,rgba(255,255,255,.48) 48%,transparent 72%);
+  transform:translateX(-130%);
+  transition:transform .7s ease;
+  pointer-events:none;
+}
+
+button.btn-primary:hover::before,
+button#unlockBtn:hover::before,
+button.party-start-btn:hover::before{
+  transform:translateX(130%);
+}
+
+button.btn-primary:hover,
+button#unlockBtn:hover{
+  transform:translateY(-3px);
+  box-shadow:0 14px 34px rgba(232,169,194,.34),0 0 25px rgba(246,223,176,.13),inset 0 1px 0 rgba(255,255,255,.9);
+}
+
+button.btn-primary:active,
+button#unlockBtn:active,
+button.party-start-btn:active{
+  transform:translateY(1px) scale(.985);
+  box-shadow:0 4px 12px rgba(0,0,0,.22);
+}
+
+button.btn-ghost{
+  color:#f5e7ee;
+  border:1px solid rgba(239,205,220,.48);
+  background:linear-gradient(135deg,rgba(255,255,255,.11),rgba(255,255,255,.035));
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.12),0 7px 22px rgba(0,0,0,.14);
+  backdrop-filter:blur(12px);
+}
+
+button.btn-ghost:hover{
+  color:#fff0cf;
+  border-color:rgba(246,223,176,.9);
+  background:linear-gradient(135deg,rgba(246,223,176,.16),rgba(232,169,194,.12));
+  transform:translateY(-2px);
+  box-shadow:0 10px 28px rgba(232,169,194,.16);
+}
+
+button.btn span{
+  padding-left:0;
+  font-size:16px;
+  line-height:1;
+}
+
+/* Give the main journey buttons consistent spacing without changing their containers. */
+button.birthday-next,
+#lockScreen button.btn,
+.royal-welcome-copy button.btn,
+#birthdayParty button.birthday-next{
+  margin:16px auto 8px;
+}
+
+button.party-start-btn{
+  color:#271523;
+  border:1px solid #fff0c8;
+  background:linear-gradient(110deg,#fff0c9,#f1c4d1 52%,#d98eae);
+  box-shadow:0 12px 34px rgba(242,200,137,.28),inset 0 1px 0 rgba(255,255,255,.9);
+  letter-spacing:.16em;
+}
+
+button.party-start-btn:hover{
+  transform:translateY(-3px) scale(1.015);
+  box-shadow:0 16px 42px rgba(242,200,137,.38),0 0 28px rgba(232,169,194,.2);
+}
+
+/* Small music controls */
+button.icon-btn{
+  display:inline-grid;
+  place-items:center;
+  width:44px;
+  height:44px;
+  min-width:44px;
+  padding:0;
+  border:1px solid rgba(246,223,176,.48);
+  border-radius:50%;
+  color:#f7e7ef;
+  background:linear-gradient(145deg,rgba(255,255,255,.16),rgba(255,255,255,.035));
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.18),0 7px 20px rgba(0,0,0,.18);
+  backdrop-filter:blur(12px);
+  transition:transform .25s ease,border-color .25s ease,box-shadow .25s ease,color .25s ease;
+}
+button.icon-btn:hover,
+button.icon-btn.playing{
+  color:#ffe7b5;
+  border-color:#f6dfb0;
+  transform:translateY(-2px);
+  box-shadow:0 0 24px rgba(246,223,176,.2),inset 0 1px 0 rgba(255,255,255,.2);
+}
+
+/* Make every interactive tile feel intentional while preserving its own shape/design. */
+button.birthday-gift,
+button.sky-wish,
+button.month-wish,
+button.quiz-option,
+button.future-choice,
+button.dream-card,
+button.promise-card,
+button.memory-card,
+button.moto-photo-slot,
+button.wish-star,
+button.named-star,
+button.cake-candle,
+button.envelope,
+button.future-envelope,
+button.touch-heart-button,
+button.heartbeat-core,
+button.lightbox-close,
+button.dream-cinema-back{
+  -webkit-tap-highlight-color:transparent;
+  transition:transform .28s ease,box-shadow .28s ease,border-color .28s ease,background .28s ease,filter .28s ease;
+}
+
+button:focus-visible{
+  outline:2px solid #ffe6b4;
+  outline-offset:4px;
+  box-shadow:0 0 0 5px rgba(246,223,176,.16);
+}
+
+button:disabled{
+  cursor:not-allowed;
+  filter:saturate(.55);
+}
+
+@media(max-width:700px){
+  button.btn,
+  button.party-start-btn,
+  button#unlockBtn{
+    min-height:48px;
+    padding:13px 19px;
+    font-size:10px;
+    letter-spacing:.075em;
+  }
+  button.birthday-next{
+    max-width:min(100%,420px);
+  }
+  button.icon-btn{
+    width:42px;
+    height:42px;
+    min-width:42px;
+  }
+}
+
+@media(prefers-reduced-motion:reduce){
+  button.btn,
+  button.party-start-btn,
+  button#unlockBtn,
+  button.icon-btn,
+  button.btn-primary::before,
+  button#unlockBtn::before,
+  button.party-start-btn::before{
+    transition:none!important;
+  }
+}
